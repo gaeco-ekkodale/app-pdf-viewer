@@ -1,0 +1,29 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+# PDF Viewer - format viewer for PDF files. No menu entry and no backend: the PluginHost shows it
+# in its viewer bar for files of the format "pdf" (label app.mfe.viewer.formats).
+services:
+  pdf-viewer-client:
+    image: ${IMAGE_BASE_PATH}/pdf-viewer-client:${PDFVIEWER_CLIENT_TAG}
+    restart: unless-stopped
+    networks:
+      - gaeco-network
+    labels:
+      "app.client": "app-pdf-viewer"
+      "app.mfe.entrypointPath": "/assets/remoteEntry.js"
+      "app.mfe.exposedModule": "PdfViewer"
+      "app.mfe.viewer.title": "PDF"
+      "app.mfe.viewer.formats": "pdf"
+
+networks:
+  gaeco-network:
+    name: ${ENVIRONMENT_NETWORK}
+    external: true
