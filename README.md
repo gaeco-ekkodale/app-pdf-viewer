@@ -30,7 +30,7 @@ platform as described in the [quick start](https://github.com/gaeco-ekkodale/gae
 | --- | --- |
 | `Client/` | React 19 + Vite, Module Federation remote exposing `./PdfViewer`, pdf.js via react-pdf. |
 | `_docker/` | The package for the AppOrchestrator: `manifest.yaml`, `docker-compose.yml`, `.env.schema*.yaml`, icon, the package [README](_docker/README.md). |
-| `build/`, `_pipeline/` | NUKE build on the shared package `Gaeco.Pipelines.Build`, Azure Pipelines on the shared templates of tools-pipelines. |
+| `build/`, `_pipeline/` | The CI build, not part of the public repository. |
 
 ## Develop locally
 
@@ -58,8 +58,6 @@ The channel picks the image of mode 1: `1` latest-dev, `2` latest-test, `3` late
 `_docker/.env`. Missing arguments are asked for. `start.bat` creates a missing `_docker/.env` from
 `.env.example`; set `IMAGE_BASE_PATH` there to the registry you pull from. The container
 `pdf-viewer-client` listens on `127.0.0.1:3140` (`_docker/docker-compose.override.yml`).
-
-The NUKE build, as the pipelines run it: `./build.ps1 ClientCI` (`npm ci`, build, tests).
 
 ## Documentation
 

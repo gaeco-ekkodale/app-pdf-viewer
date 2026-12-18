@@ -9,8 +9,8 @@
 # under that license.
 
 # Local development: published host port and build from source.
-# `docker compose up` merges this file with docker-compose.yml, and the job package of
-# tools-app-registry merges both into the packaged -local variant.
+# `docker compose up` merges this file with docker-compose.yml; packaging merges both into the
+# -local variant of the package.
 name: pdf-viewer
 services:
   pdf-viewer-client:

@@ -25,4 +25,4 @@ The channel picks the image of mode 1: `1` latest-dev, `2` latest-test, `3` late
 `.env.example`; set `IMAGE_BASE_PATH` there to the registry you pull from. The container
 `pdf-viewer-client` listens on `127.0.0.1:3140` (`_docker/docker-compose.override.yml`).
 
-The NUKE build, as the pipelines run it: `./build.ps1 ClientCI` (`npm ci`, build, tests).
+The CI build (`build/`, `_pipeline/`) is not part of the public repository.
